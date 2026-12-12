@@ -77,6 +77,47 @@ img,video{max-width:100%;height:auto}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+
+/* FIX: Màn hình mở đầu vừa khít viewport, không cuộn trước khi mở thiệp */
+html:not(.invite-open),
+html:not(.invite-open) body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden !important;
+}
+.hero {
+  height: 100vh;
+  height: 100svh;
+  min-height: 0 !important;
+  overflow: hidden;
+  padding: clamp(10px, 2.5vh, 24px) clamp(12px, 4vw, 30px);
+}
+.hero .frame {
+  max-height: 100%;
+  padding: clamp(20px, 4vh, 36px) clamp(14px, 3vw, 22px);
+}
+.hero .ornament { margin: clamp(5px, 1.2vh, 12px); }
+.hero h1 {
+  font-size: clamp(38px, min(9vw, 8vh), 66px);
+  margin: clamp(8px, 1.8vh, 18px) 0 5px;
+}
+.hero h2 { margin: clamp(9px, 2vh, 18px) 0 8px; }
+.hero .date { margin: clamp(9px, 2vh, 18px) 0; }
+.hero p { margin: clamp(8px, 1.8vh, 16px) 0; }
+.hero .open-btn { padding: 11px 22px; }
+html.invite-open { height: auto; overflow-y: auto !important; }
+html.invite-open body { height: auto; overflow-y: auto !important; }
+@media (max-height: 620px) {
+  .hero .frame { padding-top: 14px; padding-bottom: 14px; }
+  .hero .eyebrow { font-size: 9px; }
+  .hero h1 { font-size: clamp(34px, 7vh, 48px); margin: 5px 0; }
+  .hero .ornament { margin: 3px; }
+  .hero h2 { font-size: 14px; margin: 7px 0; }
+  .hero .date { font-size: 18px; margin: 7px 0; }
+  .hero p { font-size: 11px !important; line-height: 1.45 !important; margin: 6px 0; }
+  .hero .open-btn { padding: 8px 18px; }
+}
+
 </style>
 </head>
 <body>
@@ -131,7 +172,7 @@ img,video{max-width:100%;height:auto}
 <div class="music-hint" id="musicHint">Thêm file <b>beautiful-in-white.mp3</b> vào cùng thư mục với index.html để phát nhạc.</div>
 
 <script>
-const openBtn=document.getElementById('openInvite');openBtn.addEventListener('click',()=>{document.getElementById('invitation').classList.remove('hidden');document.getElementById('invitation').classList.add('reveal');openBtn.textContent='ĐÃ MỞ THIỆP';openBtn.disabled=true;document.getElementById('invitation').scrollIntoView({behavior:'smooth'});});
+const openBtn=document.getElementById('openInvite');openBtn.addEventListener('click',()=>{document.documentElement.classList.add('invite-open');document.getElementById('invitation').classList.remove('hidden');document.getElementById('invitation').classList.add('reveal');openBtn.textContent='ĐÃ MỞ THIỆP';openBtn.disabled=true;document.getElementById('invitation').scrollIntoView({behavior:'smooth'});});
 const target=new Date('2026-12-27T00:00:00+07:00');function tick(){let diff=Math.max(0,target-new Date());let d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);for(const [id,v] of Object.entries({days:d,hours:h,minutes:m,seconds:s}))document.getElementById(id).textContent=String(v).padStart(2,'0');}tick();setInterval(tick,1000);
 document.getElementById('rsvpForm').addEventListener('submit',async e=>{e.preventDefault();const msg=`XÁC NHẬN THAM DỰ – LỄ HẰNG THUẬN MẠNH & THỦY\nHọ tên: ${document.getElementById('guest').value}\nTrạng thái: ${document.getElementById('attendance').value}\nSố người: ${document.getElementById('count').value}\nLời chúc: ${document.getElementById('message').value}`;try{await navigator.clipboard.writeText(msg);alert('Đã sao chép nội dung xác nhận. Quý khách vui lòng dán và gửi cho gia đình qua Zalo.');}catch{prompt('Sao chép nội dung xác nhận bên dưới:',msg);}});
 
