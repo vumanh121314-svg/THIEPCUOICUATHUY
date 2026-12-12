@@ -78,44 +78,28 @@ img,video{max-width:100%;height:auto}
 }
 
 
-/* FIX: Màn hình mở đầu vừa khít viewport, không cuộn trước khi mở thiệp */
-html:not(.invite-open),
-html:not(.invite-open) body {
-  width: 100%;
-  height: 100%;
-  overflow: hidden !important;
+/* Bìa thiệp vừa khít màn hình; mở thiệp mới cho cuộn */
+html, body { width:100%; height:100%; margin:0; overflow:hidden; }
+.page { width:100%; max-width:760px; margin:0 auto; }
+.hero { height:100vh; height:100svh; min-height:0 !important; overflow:hidden;
+  padding:clamp(10px,2.5vh,24px) clamp(12px,4vw,30px); }
+.hero .frame { max-height:100%; padding:clamp(16px,3.2vh,34px) clamp(14px,3vw,22px); }
+.hero h1 { font-size:clamp(34px,min(9vw,8vh),64px); margin:clamp(5px,1.3vh,14px) 0 5px; }
+.hero .ornament { margin:clamp(3px,.8vh,10px); }
+.hero h2 { margin:clamp(7px,1.6vh,16px) 0 7px; }
+.hero .date { margin:clamp(7px,1.6vh,16px) 0; }
+.hero p { margin:clamp(5px,1.3vh,13px) 0; }
+html.invite-open, html.invite-open body {
+  height:auto; min-height:100%; overflow-x:hidden; overflow-y:auto;
 }
-.hero {
-  height: 100vh;
-  height: 100svh;
-  min-height: 0 !important;
-  overflow: hidden;
-  padding: clamp(10px, 2.5vh, 24px) clamp(12px, 4vw, 30px);
-}
-.hero .frame {
-  max-height: 100%;
-  padding: clamp(20px, 4vh, 36px) clamp(14px, 3vw, 22px);
-}
-.hero .ornament { margin: clamp(5px, 1.2vh, 12px); }
-.hero h1 {
-  font-size: clamp(38px, min(9vw, 8vh), 66px);
-  margin: clamp(8px, 1.8vh, 18px) 0 5px;
-}
-.hero h2 { margin: clamp(9px, 2vh, 18px) 0 8px; }
-.hero .date { margin: clamp(9px, 2vh, 18px) 0; }
-.hero p { margin: clamp(8px, 1.8vh, 16px) 0; }
-.hero .open-btn { padding: 11px 22px; }
-html.invite-open { height: auto; overflow-y: auto !important; }
-html.invite-open body { height: auto; overflow-y: auto !important; }
-@media (max-height: 620px) {
-  .hero .frame { padding-top: 14px; padding-bottom: 14px; }
-  .hero .eyebrow { font-size: 9px; }
-  .hero h1 { font-size: clamp(34px, 7vh, 48px); margin: 5px 0; }
-  .hero .ornament { margin: 3px; }
-  .hero h2 { font-size: 14px; margin: 7px 0; }
-  .hero .date { font-size: 18px; margin: 7px 0; }
-  .hero p { font-size: 11px !important; line-height: 1.45 !important; margin: 6px 0; }
-  .hero .open-btn { padding: 8px 18px; }
+@media(max-height:620px) {
+  .hero .frame { padding-top:10px; padding-bottom:10px; }
+  .hero h1 { font-size:clamp(30px,6.5vh,44px); margin:3px 0; }
+  .hero .ornament { margin:2px; }
+  .hero h2 { font-size:13px; margin:5px 0; }
+  .hero .date { font-size:17px; margin:5px 0; }
+  .hero p { font-size:10px !important; line-height:1.35 !important; margin:4px 0; }
+  .hero .open-btn { padding:7px 15px; }
 }
 
 </style>
@@ -134,11 +118,11 @@ html.invite-open body { height: auto; overflow-y: auto !important; }
   <div class="photo-slider" id="photoSlider">
     <div class="photo-slides">
       <figure class="photo-slide active">
-        <img src="/hinh1.jpg" alt="Mạnh và Thủy trong trang phục GĐPT, trao nhau ánh nhìn yêu thương" loading="lazy">
+        <img src="photos/manh-thuy-01.webp" alt="Mạnh và Thủy trong trang phục GĐPT, trao nhau ánh nhìn yêu thương" loading="lazy">
         <figcaption class="photo-caption">Mạnh &amp; Thủy · Một đời đồng hành</figcaption>
       </figure>
       <figure class="photo-slide">
-        <img src="/hinh2.jpg" alt="Khoảnh khắc Mạnh và Thủy bên nhau trong ánh đèn ấm áp" loading="lazy">
+        <img src="photos/manh-thuy-02.webp" alt="Khoảnh khắc Mạnh và Thủy bên nhau trong ánh đèn ấm áp" loading="lazy">
         <figcaption class="photo-caption">Cùng nắm tay đi qua những mùa thương</figcaption>
       </figure>
       <button class="slider-arrow prev" type="button" aria-label="Ảnh trước">‹</button>
@@ -165,7 +149,7 @@ html.invite-open body { height: auto; overflow-y: auto !important; }
 <footer class="footer"><div class="ornament" style="color:#e3c47e">✦ ❀ ✦</div><div class="eyebrow">HÂN HOAN ĐÓN TIẾP</div><strong>Mạnh &amp; Thủy</strong><div style="font-size:12px;letter-spacing:.15em">27 · 12 · 2026</div></footer>
 </div></main><a href="#top" class="toplink" aria-label="Lên đầu trang">↑</a>
 
-<audio id="weddingMusic" src="beautiful-in-white.mp3" preload="auto" loop playsinline></audio>
+<audio id="weddingMusic" src="__WEDDING_MUSIC_DATA_URI__" preload="auto" loop playsinline></audio>
 <button class="music-control" id="musicToggle" type="button" aria-label="Bật nhạc nền">
   <span class="music-icon">♫</span><span id="musicLabel">BẬT NHẠC NỀN</span>
 </button>
