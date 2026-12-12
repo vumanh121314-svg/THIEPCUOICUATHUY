@@ -78,29 +78,13 @@ img,video{max-width:100%;height:auto}
 }
 
 
-/* Bìa thiệp vừa khít màn hình; mở thiệp mới cho cuộn */
-html, body { width:100%; height:100%; margin:0; overflow:hidden; }
-.page { width:100%; max-width:760px; margin:0 auto; }
-.hero { height:100vh; height:100svh; min-height:0 !important; overflow:hidden;
-  padding:clamp(10px,2.5vh,24px) clamp(12px,4vw,30px); }
-.hero .frame { max-height:100%; padding:clamp(16px,3.2vh,34px) clamp(14px,3vw,22px); }
-.hero h1 { font-size:clamp(34px,min(9vw,8vh),64px); margin:clamp(5px,1.3vh,14px) 0 5px; }
-.hero .ornament { margin:clamp(3px,.8vh,10px); }
-.hero h2 { margin:clamp(7px,1.6vh,16px) 0 7px; }
-.hero .date { margin:clamp(7px,1.6vh,16px) 0; }
-.hero p { margin:clamp(5px,1.3vh,13px) 0; }
-html.invite-open, html.invite-open body {
-  height:auto; min-height:100%; overflow-x:hidden; overflow-y:auto;
-}
-@media(max-height:620px) {
-  .hero .frame { padding-top:10px; padding-bottom:10px; }
-  .hero h1 { font-size:clamp(30px,6.5vh,44px); margin:3px 0; }
-  .hero .ornament { margin:2px; }
-  .hero h2 { font-size:13px; margin:5px 0; }
-  .hero .date { font-size:17px; margin:5px 0; }
-  .hero p { font-size:10px !important; line-height:1.35 !important; margin:4px 0; }
-  .hero .open-btn { padding:7px 15px; }
-}
+/* Bìa thiệp vừa khít màn hình; chỉ cuộn sau khi mở thiệp */
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+.page{width:100%;max-width:760px;margin:0 auto}
+.hero{height:100vh;height:100svh;min-height:0!important;overflow:hidden;padding:clamp(10px,2.5vh,24px) clamp(12px,4vw,30px)}
+.hero .frame{max-height:100%;padding:clamp(16px,3.2vh,34px) clamp(14px,3vw,22px)}
+.hero h1{font-size:clamp(34px,min(9vw,8vh),64px);margin:clamp(5px,1.3vh,14px) 0 5px}
+html.invite-open,html.invite-open body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
 
 </style>
 </head>
@@ -118,11 +102,11 @@ html.invite-open, html.invite-open body {
   <div class="photo-slider" id="photoSlider">
     <div class="photo-slides">
       <figure class="photo-slide active">
-        <img src="photos/manh-thuy-01.webp" alt="Mạnh và Thủy trong trang phục GĐPT, trao nhau ánh nhìn yêu thương" loading="lazy">
+        <img src="__WEDDING_PHOTO_1__" alt="Mạnh và Thủy trong trang phục GĐPT, trao nhau ánh nhìn yêu thương" loading="lazy">
         <figcaption class="photo-caption">Mạnh &amp; Thủy · Một đời đồng hành</figcaption>
       </figure>
       <figure class="photo-slide">
-        <img src="photos/manh-thuy-02.webp" alt="Khoảnh khắc Mạnh và Thủy bên nhau trong ánh đèn ấm áp" loading="lazy">
+        <img src="__WEDDING_PHOTO_2__" alt="Khoảnh khắc Mạnh và Thủy bên nhau trong ánh đèn ấm áp" loading="lazy">
         <figcaption class="photo-caption">Cùng nắm tay đi qua những mùa thương</figcaption>
       </figure>
       <button class="slider-arrow prev" type="button" aria-label="Ảnh trước">‹</button>
