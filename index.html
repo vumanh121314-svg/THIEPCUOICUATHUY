@@ -77,6 +77,48 @@ img,video{max-width:100%;height:auto}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+
+/* Cover screen: fit one viewport; invitation stays hidden until opened */
+html,body{margin:0!important;padding:0!important;width:100%;min-height:100%;overflow-x:hidden}
+body{background:#f4e9dc}
+.page{width:100%;max-width:760px;margin:0 auto;overflow:hidden}
+.hero{
+  width:100%;
+  height: min(100svh, 820px);
+  min-height: min(100svh, 620px);
+  display:grid;
+  place-items:center;
+  padding:clamp(12px,3.5vw,28px);
+  overflow:hidden;
+}
+.frame{
+  width:min(100%,560px);
+  max-height:calc(100svh - 28px);
+  padding:clamp(22px,5vh,42px) clamp(14px,4vw,24px);
+}
+.hero .eyebrow{font-size:clamp(9px,2.2vw,11px)}
+.hero h1{font-size:clamp(42px,10vw,70px);margin:clamp(8px,2vh,20px) 0 5px}
+.hero .ornament{margin:clamp(4px,1.5vh,12px)}
+.hero h2{font-size:clamp(13px,3.5vw,17px);margin:clamp(10px,2vh,22px) 0 8px}
+.hero .date{font-size:clamp(17px,4.5vw,22px);margin:clamp(10px,2vh,22px) 0}
+.hero p{margin:clamp(8px,1.8vh,16px) 0}
+.open-btn{padding:clamp(10px,2vh,13px) clamp(18px,5vw,24px)}
+/* Hide long invitation until the guest opens the cover */
+#invitation.hidden{display:none!important}
+#invitation{width:100%;overflow:visible}
+@media(max-height:650px){
+  .frame{padding:16px 14px}
+  .hero h1{font-size:clamp(36px,8vh,52px);margin:6px 0}
+  .hero h2{margin:8px 0 5px}
+  .hero .date{margin:8px 0;font-size:18px}
+  .hero p{font-size:12px!important;line-height:1.5!important;margin:6px 0}
+  .hero .ornament{margin:3px}
+}
+@media(max-width:380px){
+  .hero:before,.hero:after{font-size:66px}
+  .frame{padding:20px 12px}
+}
+
 </style>
 </head>
 <body>
@@ -93,11 +135,11 @@ img,video{max-width:100%;height:auto}
   <div class="photo-slider" id="photoSlider">
     <div class="photo-slides">
       <figure class="photo-slide active">
-        <img src="/manh-thuy-01.webp" alt="Mạnh và Thủy trong trang phục GĐPT, trao nhau ánh nhìn yêu thương" loading="lazy">
+        <img src="manh-thuy-01.webp" alt="Mạnh và Thủy trong trang phục GĐPT, trao nhau ánh nhìn yêu thương" loading="lazy">
         <figcaption class="photo-caption">Mạnh &amp; Thủy · Một đời đồng hành</figcaption>
       </figure>
       <figure class="photo-slide">
-        <img src="/manh-thuy-02.webp" alt="Khoảnh khắc Mạnh và Thủy bên nhau trong ánh đèn ấm áp" loading="lazy">
+        <img src="manh-thuy-02.webp" alt="Khoảnh khắc Mạnh và Thủy bên nhau trong ánh đèn ấm áp" loading="lazy">
         <figcaption class="photo-caption">Cùng nắm tay đi qua những mùa thương</figcaption>
       </figure>
       <button class="slider-arrow prev" type="button" aria-label="Ảnh trước">‹</button>
@@ -111,7 +153,7 @@ img,video{max-width:100%;height:auto}
   <p class="slider-note">Ảnh tự động chuyển sau vài giây · Có thể chạm mũi tên để xem ảnh</p>
 </section>
 
-<section class="section"><div class="kicker">SAVE THE DATE</div><h2>Ngày chung đôi</h2><div class="ornament">✦</div><div style="font-size:22px;color:#7b1a2a">Chủ Nhật</div><div style="font-size:48px;color:#8f1024;margin:8px">26</div><div style="font-size:17px;letter-spacing:.2em;color:#956c3e">THÁNG 12 · 2026</div><div class="divider"></div><p class="intro">Lễ Hằng Thuận được cử hành tại Chùa Hiếu Huệ.</p><div class="countdown" id="countdown"><div class="unit"><b id="days">--</b><span>NGÀY</span></div><div class="unit"><b id="hours">--</b><span>GIỜ</span></div><div class="unit"><b id="minutes">--</b><span>PHÚT</span></div><div class="unit"><b id="seconds">--</b><span>GIÂY</span></div></div></section>
+<section class="section"><div class="kicker">SAVE THE DATE</div><h2>Ngày chung đôi</h2><div class="ornament">✦</div><div style="font-size:22px;color:#7b1a2a">Chủ Nhật</div><div style="font-size:48px;color:#8f1024;margin:8px">27</div><div style="font-size:17px;letter-spacing:.2em;color:#956c3e">THÁNG 12 · 2026</div><div class="divider"></div><p class="intro">Lễ Hằng Thuận được cử hành tại Chùa Hiếu Huệ.</p><div class="countdown" id="countdown"><div class="unit"><b id="days">--</b><span>NGÀY</span></div><div class="unit"><b id="hours">--</b><span>GIỜ</span></div><div class="unit"><b id="minutes">--</b><span>PHÚT</span></div><div class="unit"><b id="seconds">--</b><span>GIÂY</span></div></div></section>
 <section class="section"><div class="kicker">OUR CELEBRATION</div><h2>Lịch trình ngày vui</h2><div class="ornament">❀</div><div class="event-list">
 <div class="event"><div class="event-date">27/12<small>2026</small></div><div><h3>Lễ Hằng Thuận</h3><p>Chùa Hiếu Huệ · Thôn Bình Tân 4, xã Bình Tân, TP. Đồng Nai.</p></div></div>
 <div class="event"><div class="event-date">29/12<small>2026</small></div><div><h3>Tiệc chiều nhà gái</h3><p>Thân mời quý khách đến chung vui cùng gia đình nhà gái. Thời gian và địa chỉ sẽ được gia đình cập nhật.</p></div></div>
@@ -124,14 +166,26 @@ img,video{max-width:100%;height:auto}
 <footer class="footer"><div class="ornament" style="color:#e3c47e">✦ ❀ ✦</div><div class="eyebrow">HÂN HOAN ĐÓN TIẾP</div><strong>Mạnh &amp; Thủy</strong><div style="font-size:12px;letter-spacing:.15em">27 · 12 · 2026</div></footer>
 </div></main><a href="#top" class="toplink" aria-label="Lên đầu trang">↑</a>
 
-<audio id="weddingMusic" src="/app/beautiful-in-white.mp3" preload="auto" loop playsinline></audio>
+<audio id="weddingMusic" src="beautiful-in-white.mp3" preload="auto" loop playsinline></audio>
 <button class="music-control" id="musicToggle" type="button" aria-label="Bật nhạc nền">
   <span class="music-icon">♫</span><span id="musicLabel">BẬT NHẠC NỀN</span>
 </button>
-<div class="music-hint" id="musicHint">Thêm file <b>beautiful-in-white.mp3</b> vào cùng thư mục với index.html để phát nhạc.</div>
+<div class="music-hint" id="musicHint">Nếu nhạc chưa tự phát, hãy chạm nút MỞ THIỆP MỜI hoặc BẬT NHẠC NỀN.</div>
 
 <script>
-const openBtn=document.getElementById('openInvite');openBtn.addEventListener('click',()=>{document.getElementById('invitation').classList.remove('hidden');document.getElementById('invitation').classList.add('reveal');openBtn.textContent='ĐÃ MỞ THIỆP';openBtn.disabled=true;document.getElementById('invitation').scrollIntoView({behavior:'smooth'});});
+const openBtn=document.getElementById('openInvite');
+openBtn.addEventListener('click',()=>{
+  document.getElementById('invitation').classList.remove('hidden');
+  document.getElementById('invitation').classList.add('reveal');
+  openBtn.textContent='ĐÃ MỞ THIỆP';
+  openBtn.disabled=true;
+  const music=document.getElementById('weddingMusic');
+  if(music) music.play().catch(()=>{});
+  setTimeout(()=>document.getElementById('invitation').scrollIntoView({behavior:'smooth',block:'start'}),120);
+});
+  const music=document.getElementById('weddingMusic');
+  if(music) music.play().catch(()=>{});
+});
 const target=new Date('2026-12-27T00:00:00+07:00');function tick(){let diff=Math.max(0,target-new Date());let d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);for(const [id,v] of Object.entries({days:d,hours:h,minutes:m,seconds:s}))document.getElementById(id).textContent=String(v).padStart(2,'0');}tick();setInterval(tick,1000);
 document.getElementById('rsvpForm').addEventListener('submit',async e=>{e.preventDefault();const msg=`XÁC NHẬN THAM DỰ – LỄ HẰNG THUẬN MẠNH & THỦY\nHọ tên: ${document.getElementById('guest').value}\nTrạng thái: ${document.getElementById('attendance').value}\nSố người: ${document.getElementById('count').value}\nLời chúc: ${document.getElementById('message').value}`;try{await navigator.clipboard.writeText(msg);alert('Đã sao chép nội dung xác nhận. Quý khách vui lòng dán và gửi cho gia đình qua Zalo.');}catch{prompt('Sao chép nội dung xác nhận bên dưới:',msg);}});
 
