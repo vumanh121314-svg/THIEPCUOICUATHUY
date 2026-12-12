@@ -27,6 +27,7 @@ def data_uri(filename: str, fallback: str | None = None) -> str:
 # Ảnh và nhạc đều được đọc trực tiếp từ thư mục gốc repository.
 html = html.replace("__WEDDING_PHOTO_1__", data_uri("manh-thuy-01.webp", "hinh1.jpg"))
 html = html.replace("__WEDDING_PHOTO_2__", data_uri("manh-thuy-02.webp", "hinh2.jpg"))
+html = html.replace("__WEDDING_PHOTO_3__", data_uri("hinh3.jpg"))
 html = html.replace("__WEDDING_MUSIC_DATA_URI__", data_uri("beautiful-in-white.mp3"))
 
 components.html(html, height=760, scrolling=True)
