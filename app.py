@@ -13,4 +13,4 @@ html_path = Path(__file__).parent / "index.html"
 html = html_path.read_text(encoding="utf-8")
 
 # Embed the responsive invitation. The HTML handles its own mobile layout.
-components.html(html, height=10000, scrolling=True)
+components.html(html, height=760, scrolling=True)
