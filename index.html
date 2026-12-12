@@ -49,6 +49,34 @@ body{background:linear-gradient(135deg,#f8eee4,#ead9c8);background-attachment:fi
 .slider-note{font:11px Arial,sans-serif;color:#9a785c;margin-top:10px}
 @media(prefers-reduced-motion:reduce){.photo-slide{transition:none}}
 
+
+/* Responsive: mobile, tablet, desktop */
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{min-width:0}
+.page{width:100%;max-width:760px;margin:0 auto;overflow:hidden}
+img,video{max-width:100%;height:auto}
+.hero{min-height:100svh;padding:clamp(14px,4vw,30px)}
+.section{padding:clamp(32px,6vw,70px) clamp(14px,5vw,55px)}
+.photo-slider{width:100%;max-width:560px;margin-left:auto;margin-right:auto}
+.photo-slides{width:100%;aspect-ratio:3/4}
+.photo-slide img{width:100%;height:100%;object-fit:cover}
+.event{grid-template-columns:clamp(68px,18vw,92px) minmax(0,1fr)}
+.event p,.intro{overflow-wrap:anywhere}
+@media(max-width:480px){
+  .hero h1{font-size:clamp(38px,12vw,54px)}
+  .section h2{font-size:clamp(23px,7vw,28px)}
+  .frame{padding:34px 16px 28px}
+  .event{gap:10px}
+  .countdown{gap:6px}
+  .unit{min-width:62px;padding:10px 5px}
+  .music-control{left:10px;bottom:10px;padding:9px 12px}
+  .photo-caption{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body>
@@ -96,7 +124,7 @@ body{background:linear-gradient(135deg,#f8eee4,#ead9c8);background-attachment:fi
 <footer class="footer"><div class="ornament" style="color:#e3c47e">✦ ❀ ✦</div><div class="eyebrow">HÂN HOAN ĐÓN TIẾP</div><strong>Mạnh &amp; Thủy</strong><div style="font-size:12px;letter-spacing:.15em">27 · 12 · 2026</div></footer>
 </div></main><a href="#top" class="toplink" aria-label="Lên đầu trang">↑</a>
 
-<audio id="weddingMusic" src="beautiful-in-white.mp3" preload="none" loop></audio>
+<audio id="weddingMusic" src="/app/static/beautiful-in-white.mp3" preload="auto" loop playsinline></audio>
 <button class="music-control" id="musicToggle" type="button" aria-label="Bật nhạc nền">
   <span class="music-icon">♫</span><span id="musicLabel">BẬT NHẠC NỀN</span>
 </button>
@@ -140,52 +168,53 @@ if('IntersectionObserver' in window){
 }
 
 // Nhạc nền: trình duyệt chỉ cho phát sau thao tác chủ động của khách
-const music=document.getElementById('weddingMusic');
-const musicToggle=document.getElementById('musicToggle');
-const musicLabel=document.getElementById('musicLabel');
-const musicHint=document.getElementById('musicHint');
-musicToggle.addEventListener('click',async()=>{
-  if(music.paused){
+
+// Nhạc nền: thử tự phát, nếu trình duyệt chặn thì phát sau thao tác của khách.
+(function(){
+  const music = document.getElementById('weddingMusic');
+  const musicToggle = document.getElementById('musicToggle');
+  const musicLabel = document.getElementById('musicLabel');
+  const musicHint = document.getElementById('musicHint');
+  if (!music || !musicToggle || !musicLabel) return;
+
+  async function startWeddingMusic(){
     try{
       await music.play();
       musicToggle.classList.add('playing');
-      musicLabel.textContent='TẮT NHẠC NỀN';
+      musicLabel.textContent = 'TẮT NHẠC NỀN';
       musicToggle.setAttribute('aria-label','Tắt nhạc nền');
-      musicHint.classList.add('hidden');
-    }catch(err){
-      musicHint.classList.remove('hidden');
-      musicHint.innerHTML='Chưa tìm thấy file <b>beautiful-in-white.mp3</b>. Hãy thêm file nhạc hợp pháp vào cùng thư mục với index.html.';
+      if(musicHint) musicHint.classList.add('hidden');
+    }catch(error){
+      // Autoplay có tiếng thường bị trình duyệt chặn.
+      if(musicHint){
+        musicHint.classList.remove('hidden');
+        musicHint.textContent = 'Chạm “MỞ THIỆP MỜI” hoặc “BẬT NHẠC NỀN” để nghe nhạc.';
+      }
     }
-  }else{
-    music.pause(); musicToggle.classList.remove('playing');
-    musicLabel.textContent='BẬT NHẠC NỀN';
+  }
+
+  function stopWeddingMusic(){
+    music.pause();
+    musicToggle.classList.remove('playing');
+    musicLabel.textContent = 'BẬT NHẠC NỀN';
     musicToggle.setAttribute('aria-label','Bật nhạc nền');
   }
-});
 
+  // Thử phát khi trang tải.
+  window.addEventListener('load', startWeddingMusic);
 
-// Album hai ảnh: tự động chuyển cảnh mờ dần, có nút điều khiển và chấm chọn.
-(function(){
-  const slider=document.getElementById('photoSlider');
-  if(!slider) return;
-  const slides=[...slider.querySelectorAll('.photo-slide')];
-  const dots=[...slider.querySelectorAll('.slider-dot')];
-  let current=0, timer=null;
-  function show(index){
-    current=(index+slides.length)%slides.length;
-    slides.forEach((el,i)=>el.classList.toggle('active',i===current));
-    dots.forEach((el,i)=>el.classList.toggle('active',i===current));
+  // Cho phép nút nhạc bật/tắt.
+  musicToggle.addEventListener('click',()=>{
+    if(music.paused) startWeddingMusic();
+    else stopWeddingMusic();
+  });
+
+  // Khi khách nhấn mở thiệp, thử phát nhạc trong cùng thao tác người dùng.
+  const openBtn = document.getElementById('openInvite');
+  if(openBtn){
+    openBtn.addEventListener('click', startWeddingMusic);
   }
-  function start(){stop();timer=setInterval(()=>show(current+1),5000);}
-  function stop(){if(timer){clearInterval(timer);timer=null;}}
-  slider.querySelector('.prev').addEventListener('click',()=>{show(current-1);start();});
-  slider.querySelector('.next').addEventListener('click',()=>{show(current+1);start();});
-  dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);start();}));
-  slider.addEventListener('mouseenter',stop);
-  slider.addEventListener('mouseleave',start);
-  slider.addEventListener('touchstart',stop,{passive:true});
-  slider.addEventListener('touchend',start,{passive:true});
-  start();
 })();
+
 
 </script></body></html>

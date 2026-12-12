@@ -12,5 +12,5 @@ st.set_page_config(
 html_path = Path(__file__).parent / "index.html"
 html = html_path.read_text(encoding="utf-8")
 
-# Render the complete responsive invitation as an HTML app inside Streamlit.
-components.html(html, height=9000, scrolling=True)
+# Embed the responsive invitation. The HTML handles its own mobile layout.
+components.html(html, height=10000, scrolling=True)
