@@ -181,12 +181,17 @@ html, body, button, input, select, textarea {
         <img src="__WEDDING_PHOTO_2__" alt="Khoảnh khắc Quảng Dũng và Nguyên Thùy bên nhau" loading="lazy">
         <figcaption class="photo-caption">Cùng nắm tay đi qua những mùa thương</figcaption>
       </figure>
+      <figure class="photo-slide">
+        <img src="__WEDDING_PHOTO_3__" alt="Khoảnh khắc đáng nhớ của Quảng Dũng và Nguyên Thùy" loading="lazy">
+        <figcaption class="photo-caption">Lưu giữ những phút giây hạnh phúc</figcaption>
+      </figure>
       <button class="slider-arrow prev" type="button" aria-label="Ảnh trước">‹</button>
       <button class="slider-arrow next" type="button" aria-label="Ảnh tiếp theo">›</button>
     </div>
     <div class="slider-dots" aria-label="Chọn ảnh">
       <button class="slider-dot active" type="button" aria-label="Xem ảnh 1"></button>
       <button class="slider-dot" type="button" aria-label="Xem ảnh 2"></button>
+      <button class="slider-dot" type="button" aria-label="Xem ảnh 3"></button>
     </div>
   </div>
   <p class="slider-note">Ảnh tự động chuyển sau vài giây · Có thể chạm mũi tên để xem ảnh</p>
@@ -312,5 +317,46 @@ if('IntersectionObserver' in window){
   }
 })();
 
+
+
+// Album ảnh: tự chuyển mỗi 3 giây, chạy vòng lặp và hỗ trợ nút điều khiển.
+(function(){
+  const slider = document.getElementById('photoSlider');
+  if (!slider) return;
+  const slides = Array.from(slider.querySelectorAll('.photo-slide'));
+  const dots = Array.from(slider.querySelectorAll('.slider-dot'));
+  const prev = slider.querySelector('.slider-arrow.prev');
+  const next = slider.querySelector('.slider-arrow.next');
+  if (!slides.length) return;
+
+  let current = 0;
+  let timer = null;
+
+  function showSlide(index){
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
+    dots.forEach((dot, i) => dot.classList.toggle('active', i === current));
+  }
+  function restart(){
+    if (timer) clearInterval(timer);
+    timer = setInterval(() => showSlide(current + 1), 3000);
+  }
+
+  prev?.addEventListener('click', () => { showSlide(current - 1); restart(); });
+  next?.addEventListener('click', () => { showSlide(current + 1); restart(); });
+  dots.forEach((dot, i) => dot.addEventListener('click', () => { showSlide(i); restart(); }));
+
+  // Tạm dừng khi người xem chuyển tab; tiếp tục khi quay lại.
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (timer) clearInterval(timer);
+      timer = null;
+    } else {
+      restart();
+    }
+  });
+  showSlide(0);
+  restart();
+})();
 
 </script></body></html>
