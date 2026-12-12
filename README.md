@@ -1,23 +1,22 @@
-# Thiệp cưới Mạnh & Thủy – sửa lỗi ảnh/nhạc
+# Thiệp cưới Mạnh & Thủy – cover responsive
 
-Tất cả tài nguyên phải nằm cùng cấp với `app.py` trong thư mục gốc GitHub:
-
+## Các file nằm cùng cấp ở thư mục gốc GitHub
 - `app.py`
 - `index.html`
 - `requirements.txt`
 - `manh-thuy-01.webp`
 - `manh-thuy-02.webp`
-- `beautiful-in-white.mp3`
+- `beautiful-in-white.mp3` (giữ file nhạc đã có trên GitHub)
 
-Không tạo `static/` hoặc `photos/`.
+Không cần thư mục `static` hoặc `photos`.
 
 ## Cập nhật
 1. Upload và ghi đè `app.py`, `index.html`, `requirements.txt`.
-2. Upload hai ảnh đúng tên `manh-thuy-01.webp`, `manh-thuy-02.webp` ở thư mục gốc.
-3. Giữ `beautiful-in-white.mp3` ở thư mục gốc.
-4. Streamlit Community Cloud phải chạy `app.py`.
-5. Commit changes, sau đó vào Streamlit chọn Reboot app nếu chưa tự cập nhật.
+2. Upload hai ảnh `manh-thuy-01.webp`, `manh-thuy-02.webp` ở thư mục gốc.
+3. Giữ nguyên `beautiful-in-white.mp3` ở thư mục gốc.
+4. Streamlit Community Cloud: Main file path = `app.py`.
 
-`app.py` nhúng ảnh và MP3 trực tiếp thành data URI trong HTML, không phụ thuộc URL tương đối hoặc thư mục static. Ảnh dùng eager loading để tránh trì hoãn trong iframe.
-
-Lưu ý: trình duyệt có thể chặn tự phát nhạc có tiếng; khách cần chạm Mở thiệp hoặc Bật nhạc.
+Màn hình bìa chỉ cao một viewport, không hiển thị phần thư mời dài trước khi khách bấm “MỞ THIỆP MỜI”.
+Sau khi mở, nội dung thư mời có thể cuộn bên trong khung ứng dụng.
+Ảnh và nhạc được app.py nhúng trực tiếp vào HTML nên không phụ thuộc thư mục static/photos.
+Trình duyệt có thể chặn tự phát nhạc có tiếng; nhạc sẽ được thử phát khi khách bấm mở thiệp.
