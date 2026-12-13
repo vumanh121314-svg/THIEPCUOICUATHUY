@@ -5,7 +5,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 st.set_page_config(
-    page_title="Thiệp Hằng Thuận Quảng Dũng & Nguyên Thùy",
+    page_title="Thiệp Tân Hôn Mạnh & Thủy",
     page_icon="💍",
     layout="wide",
     initial_sidebar_state="collapsed",
