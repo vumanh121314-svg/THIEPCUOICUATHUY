@@ -24,10 +24,17 @@ def data_uri(filename: str, fallback: str | None = None) -> str:
     payload = base64.b64encode(path.read_bytes()).decode("ascii")
     return f"data:{mime};base64,{payload}"
 
-# Ảnh và nhạc đều được đọc trực tiếp từ thư mục gốc repository.
+
+# Ảnh và nhạc được đọc trực tiếp từ thư mục gốc repository.
 html = html.replace("__WEDDING_PHOTO_1__", data_uri("manh-thuy-01.webp", "hinh1.jpg"))
-html = html.replace("__WEDDING_PHOTO_2__", data_uri("manh-thuy-02.webp", "hinh2.jpg"))
 html = html.replace("__WEDDING_PHOTO_3__", data_uri("hinh3.jpg"))
-html = html.replace("__WEDDING_MUSIC_DATA_URI__", data_uri("beautiful-in-white.mp3"))
+html = html.replace("__WEDDING_PHOTO_4__", data_uri("hinh4.jpg"))
+html = html.replace("__WEDDING_PHOTO_5__", data_uri("hinh5.jpg"))
+html = html.replace("__WEDDING_PHOTO_6__", data_uri("hinh6.jpg"))
+
+html = html.replace(
+    "__WEDDING_MUSIC_DATA_URI__",
+    data_uri("beautiful-in-white.mp3")
+)
 
 components.html(html, height=760, scrolling=True)
