@@ -146,21 +146,22 @@ html, body, button, input, select, textarea {
 }
 
 
-/* Thông báo không nhận tịnh tài: chữ đậm, nhấp nháy liên tục */
+/* Thông báo không nhận tịnh tài: nhỏ, in đậm, nhấp nháy nhẹ */
 .tinh-tai-notice {
   color: #8f1024;
   font-weight: 800;
-  font-size: 16px;
-  line-height: 1.6;
-  margin: 18px auto 20px;
-  padding: 12px 14px;
-  border: 1px solid #d9b66e;
-  background: #fff5df;
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 10px auto 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
   max-width: 480px;
-  animation: tinhTaiBlink 1s steps(2, start) infinite;
+  animation: tinhTaiBlink 1.8s ease-in-out infinite;
 }
 @keyframes tinhTaiBlink {
-  to { visibility: hidden; }
+  0%, 100% { opacity: 1; }
+  50% { opacity: .55; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tinh-tai-notice { animation: none; }
